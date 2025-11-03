@@ -1,0 +1,15 @@
+/* Variáveis CSS para Cores - Agora em um arquivo global */
+:root {
+  /* Tema Claro (Light) */
+  --bg-color-light: #f4f4f9; /* Fundo claro suave */
+  --text-color-light: #1f1f2e; /* Texto escuro */
+  --container-bg-light: #ffffff; /* Fundo do container branco */
+  --primary-button-light: #007bff; /* Azul vibrante para o botão */
+  --primary-button-hover-light: #0056b3;
+}
+
+/* Você também pode incluir estilos de reset aqui */
+body {
+  margin: 0;
+  padding: 0;
+}
