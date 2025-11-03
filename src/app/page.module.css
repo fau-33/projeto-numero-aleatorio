@@ -1,3 +1,5 @@
+/* --- Variáveis e Temas (Mantidas da correção anterior) --- */
+
 /* Tema Escuro (Dark) */
 .mainDark {
   background-color: #1a1a2e;
@@ -13,16 +15,18 @@
   color: #fff;
 }
 
-/* Estilos Comuns */
+/* --- Estilos Comuns --- */
+
 .main {
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: background-color 0.3s ease, color 0.3s ease;
+  padding: 20px;
+  box-sizing: border-box;
 }
 
-/* Aplicação dos estilos do Tema Claro (Padrão) */
 .mainLight {
   background-color: var(--bg-color-light);
   color: var(--text-color-light);
@@ -30,6 +34,7 @@
 
 .container {
   max-width: 500px;
+  width: 100%;
   padding: 40px 20px;
   display: flex;
   flex-direction: column;
@@ -39,33 +44,83 @@
   background-color: var(--container-bg-light);
   text-align: center;
   border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
   transition: background-color 0.3s ease;
+}
+
+.container h1 {
+  font-size: 2em;
+  margin: 0;
+}
+
+.container h2 {
+  font-size: 3em;
+  margin: 10px 0;
+  color: #007bff;
+}
+
+/* Garante que a cor do número mude no Dark Mode */
+.mainDark .container h2 {
+  color: #8b5cf6;
+}
+
+.container p {
+  font-size: 1.1em;
+  margin-bottom: 5px;
 }
 
 .container button {
   background-color: var(--primary-button-light);
   color: #fff;
-  padding: 10px 20px;
-  font-size: 16px;
-  font-weight: 600;
-  border-radius: 6px;
+  padding: 12px 25px;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 8px;
   border: 0;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+
+  width: 100%;
+  max-width: 300px;
 }
 
 .container button:hover {
   background-color: var(--primary-button-hover-light);
+  transform: translateY(-1px);
 }
 
 /* Estilizando especificamente o botão de alternância de tema */
 .container button:first-child {
   background-color: #6c757d;
   margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  max-width: 250px;
 }
 
-/* Garante que o botão de alternância no dark mode use uma cor legível */
 .mainDark .container button:first-child {
   background-color: #5a5c78;
+}
+
+/* --- Media Query para Telas Muito Pequenas  --- */
+
+@media (max-width: 400px) {
+  .container {
+    padding: 20px 15px;
+    gap: 15px;
+  }
+
+  .container h1 {
+    font-size: 1.5em;
+  }
+
+  .container h2 {
+    font-size: 2.5em;
+  }
+
+  .container button {
+    padding: 10px 20px;
+    font-size: 16px;
+    max-width: 100%;
+  }
 }
